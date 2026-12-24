@@ -9,20 +9,15 @@ $today = date("Y-m-d");
 
 $categories = ["Workshop", "Talk", "Competition", "Social"];
 
-// Read filters
 $q = isset($_GET["q"]) && is_string($_GET["q"])
-    ? trim($_GET["q"])
-    : "";
+    ? trim($_GET["q"]) : "";
 
 $category = isset($_GET["category"]) && is_string($_GET["category"])
-    ? $_GET["category"]
-    : "";
+    ? $_GET["category"] : "";
 
 $when = isset($_GET["when"]) && is_string($_GET["when"])
-    ? $_GET["when"]
-    : "all";
+    ? $_GET["when"] : "all";
 
-// Validate filters
 if (!in_array($category, $categories, true)) {
     $category = "";
 }
@@ -31,7 +26,6 @@ if (!in_array($when, ["all", "upcoming", "past"], true)) {
     $when = "all";
 }
 
-// Filter events
 $shown = [];
 
 foreach ($events as $event) {
@@ -57,12 +51,10 @@ foreach ($events as $event) {
     $shown[] = $event;
 }
 
-// Sort events by date
 usort($shown, function ($a, $b) {
     return strcmp($a["date"], $b["date"]);
 });
 
-// Calculate statistics
 $upcoming = 0;
 $totalSeats = 0;
 $categoryCounts = [];
@@ -79,7 +71,6 @@ foreach ($events as $event) {
         ($categoryCounts[$event["category"]] ?? 0) + 1;
 }
 
-// Safe messages
 $messages = [
     "added" => "The event was added successfully.",
     "deleted" => "The event was deleted successfully.",
@@ -105,7 +96,6 @@ require __DIR__ . "/includes/header.php";
     </div>
 <?php endif; ?>
 
-<!-- Statistics cards -->
 <div class="stats">
 
     <div class="stat">
@@ -130,7 +120,6 @@ require __DIR__ . "/includes/header.php";
 
 </div>
 
-<!-- Search and filter form -->
 <div class="card">
 
     <h3>Search and Filter Events</h3>
@@ -139,7 +128,6 @@ require __DIR__ . "/includes/header.php";
 
         <div>
             <label for="q">Search by title or place</label>
-
             <input
                 type="text"
                 id="q"
@@ -153,18 +141,15 @@ require __DIR__ . "/includes/header.php";
             <label for="category">Select Category</label>
 
             <select name="category" id="category">
-
                 <option value="">All Categories</option>
 
                 <?php foreach ($categories as $cat): ?>
-
                     <option
                         value="<?= htmlspecialchars($cat, ENT_QUOTES, "UTF-8") ?>"
                         <?= $category === $cat ? "selected" : "" ?>
                     >
                         <?= htmlspecialchars($cat, ENT_QUOTES, "UTF-8") ?>
                     </option>
-
                 <?php endforeach; ?>
 
             </select>
@@ -174,7 +159,6 @@ require __DIR__ . "/includes/header.php";
             <label for="when">Event Date</label>
 
             <select name="when" id="when">
-
                 <option value="all" <?= $when === "all" ? "selected" : "" ?>>
                     All Events
                 </option>
@@ -186,7 +170,6 @@ require __DIR__ . "/includes/header.php";
                 <option value="past" <?= $when === "past" ? "selected" : "" ?>>
                     Past
                 </option>
-
             </select>
         </div>
 
@@ -200,15 +183,11 @@ require __DIR__ . "/includes/header.php";
 
 <p>
     Showing <?= count($shown) ?> of <?= count($events) ?> events.
-
-    <a href="events.php">Clear Filters</a>
-    |
-    <a href="add.php">Add New Event</a>
-    |
+    <a href="events.php">Clear Filters</a> |
+    <a href="add.php">Add New Event</a> |
     <a href="export.php">Export CSV</a>
 </p>
 
-<!-- Events table -->
 <h3>All Events</h3>
 
 <table>
@@ -235,17 +214,13 @@ require __DIR__ . "/includes/header.php";
 
                     <td>
                         <?php if (!empty($event["poster"])): ?>
-
                             <img
                                 src="uploads/<?= htmlspecialchars(basename($event["poster"]), ENT_QUOTES, "UTF-8") ?>"
                                 alt="Event poster"
                                 class="thumb"
                             >
-
                         <?php else: ?>
-
                             No poster
-
                         <?php endif; ?>
                     </td>
 
@@ -253,9 +228,7 @@ require __DIR__ . "/includes/header.php";
                         <strong>
                             <?= htmlspecialchars($event["title"], ENT_QUOTES, "UTF-8") ?>
                         </strong>
-
                         <br>
-
                         <small>
                             <?= htmlspecialchars($event["description"], ENT_QUOTES, "UTF-8") ?>
                         </small>
@@ -275,12 +248,21 @@ require __DIR__ . "/includes/header.php";
                         <?= htmlspecialchars($event["place"], ENT_QUOTES, "UTF-8") ?>
                     </td>
 
-                    <td>
-                        <?= (int) $event["seats"] ?>
-                    </td>
+                    <td><?= (int) $event["seats"] ?></td>
 
                     <td>
-                        Coming soon
+                        <form
+                            method="POST"
+                            action="delete.php"
+                            onsubmit="return confirm('Are you sure you want to delete this event?');"
+                        >
+                            <input
+                                type="hidden"
+                                name="id"
+                                value="<?= (int) $event["id"] ?>"
+                            >
+                            <button type="submit">Delete</button>
+                        </form>
                     </td>
 
                 </tr>
