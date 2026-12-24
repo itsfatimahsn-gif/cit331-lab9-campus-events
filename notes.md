@@ -1,22 +1,55 @@
 
+# CIT331 Lab 9 - Campus Events Manager
+
+**Student:** Fatima Hassan  
+**Course:** CIT331 Web Technologies  
+**University:** Qarshi University
+
+## Task 1: PHP Arrays
+
+Practiced PHP arrays and array functions including count(), array_filter(), array_map() and usort().
+
+## Task 2: JSON File Storage
+
+Created JSON-based event storage using PHP.
+
+Tested loading, saving, adding and restoring events using storage_test.php.
+
 ## Task 3: Events List, Filters and Statistics
 
-1. What does array_filter() do?
+Created an events listing page with search and category/date filters.
 
-   It selects events that match the selected search and filter conditions.
+Added statistics for total events, upcoming events, seats and categories.
 
-2. Why do we validate filter values?
+Used htmlspecialchars() to safely display event information.
 
-   To prevent invalid input from affecting the application.
+## Task 4: Add Event and Validation
 
-3. Why do we use htmlspecialchars()?
+Created an event form with server-side validation.
 
-   To display user input safely and prevent HTML or JavaScript injection.
+Validation checks:
+- Event title length.
+- Valid event category.
+- Valid event date.
+- Required place.
+- Seats between 1 and 500.
+- Valid organiser email.
+- Description length.
 
-4. How are the statistics calculated?
+Used POST requests to submit the form and redirect after successful saving.
 
-   We use loops and PHP array functions to count events, upcoming events, seats and categories.
+## Task 5: Delete and CSV Export
 
-5. What sorting method is used?
+To be completed.
 
-   Events are sorted by date using usort().
+## Task 6: Poster Upload
+
+To be completed.
+
+## Task 7: JSON API and Live Page
+
+To be completed.
+
+## Security Testing
+
+To be completed.
