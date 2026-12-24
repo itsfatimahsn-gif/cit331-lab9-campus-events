@@ -1,21 +1,22 @@
-## Task 2: JSON storage
 
-1. What does loadEvents() return if the JSON file is missing or damaged?
+## Task 3: Events List, Filters and Statistics
 
-   It returns an empty array so the application does not crash.
+1. What does array_filter() do?
 
-2. Why is JSON_THROW_ON_ERROR useful?
+   It selects events that match the selected search and filter conditions.
 
-   It allows JSON errors to be caught and handled using try and catch.
+2. Why do we validate filter values?
 
-3. Why does saveEvents() use LOCK_EX?
+   To prevent invalid input from affecting the application.
 
-   It prevents simultaneous writes from interfering with each other.
+3. Why do we use htmlspecialchars()?
 
-4. Why is the data folder protected with .htaccess?
+   To display user input safely and prevent HTML or JavaScript injection.
 
-   It prevents visitors from directly downloading the JSON data through the browser.
+4. How are the statistics calculated?
 
-5. What happens if the JSON file is temporarily renamed?
+   We use loops and PHP array functions to count events, upcoming events, seats and categories.
 
-   loadEvents() returns an empty array because the expected file cannot be found.
+5. What sorting method is used?
+
+   Events are sorted by date using usort().
