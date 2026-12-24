@@ -74,3 +74,18 @@ To be completed.
 
 4. Which PHP settings limit upload size?
    upload_max_filesize and post_max_size in php.ini.
+   ## Task 7: Attack Table
+
+| # | What I did | What happened | Code that stopped it |
+|---|---|---|---|
+| 1 | Entered HTML in event title | Not tested | HTML escaping |
+| 2 | Entered script in search URL | Not tested | htmlspecialchars |
+| 3 | Opened delete.php using GET | Not tested | POST-only check |
+| 4 | Used invalid delete ID | Not tested | ID validation |
+| 5 | Uploaded a 2MB image | Not tested | File size limit |
+| 6 | Uploaded text renamed as PNG | Not tested | finfo and image validation |
+| 7 | Opened data and uploads folders | Not tested | .htaccess protection |
+| 8 | Used SQL-like text in API ID | API returned Event not found for ID 999; attack input not tested | Integer ID validation |
+
+Something I would still improve:
+I would add CSRF tokens to forms, login protection for admin pages, and use a real database.

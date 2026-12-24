@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Campus Events</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #243b53;
+        }
+
+        .controls {
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            padding: 10px;
+            margin-right: 8px;
+        }
+
+        button {
+            background: #243b53;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #events {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .event-card {
+            background: white;
+            padding: 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px #0002;
+        }
+
+        .event-card h2 {
+            color: #243b53;
+        }
+
+        .event-card img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Live Campus Events</h1>
+
+    <div class="controls">
+        <label for="category">Category:</label>
+
+        <select id="category">
+            <option value="">All Categories</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Talk">Talk</option>
+            <option value="Competition">Competition</option>
+            <option value="Social">Social</option>
+        </select>
+
+        <button id="reload">Reload Events</button>
+    </div>
+
+    <p id="status">Loading events...</p>
+
+    <div id="events"></div>
+
+    <script>
+        const apiUrl = "api/events.php";
+
+        const categorySelect = document.getElementById("category");
+        const reloadButton = document.getElementById("reload");
+        const eventsContainer = document.getElementById("events");
+        const statusText = document.getElementById("status");
+
+        async function loadEvents() {
+            eventsContainer.innerHTML = "";
+            statusText.textContent = "Loading events...";
+
+            try {
+                const category = categorySelect.value;
+
+                const url = category
+                    ? apiUrl + "?category=" + encodeURIComponent(category)
+                    : apiUrl;
+
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error("Could not load events.");
+                }
+
+                const data = await response.json();
+
+                statusText.textContent = "Total events: " + data.count;
+
+                data.events.forEach(event => {
+                    const card = document.createElement("div");
+                    card.className = "event-card";
+
+                    const title = document.createElement("h2");
+                    title.textContent = event.title;
+
+                    const category = document.createElement("p");
+                    category.textContent = "Category: " + event.category;
+
+                    const date = document.createElement("p");
+                    date.textContent = "Date: " + event.date;
+
+                    const place = document.createElement("p");
+                    place.textContent = "Place: " + event.place;
+
+                    const seats = document.createElement("p");
+                    seats.textContent = "Seats: " + event.seats;
+
+                    card.append(title, category, date, place, seats);
+
+                    if (event.poster) {
+                        const poster = document.createElement("img");
+                        poster.src = "uploads/" + encodeURIComponent(event.poster);
+                        poster.alt = "Event poster";
+                        card.appendChild(poster);
+                    }
+
+                    eventsContainer.appendChild(card);
+                });
+
+            } catch (error) {
+                statusText.textContent = error.message;
+            }
+        }
+
+        reloadButton.addEventListener("click", loadEvents);
+        categorySelect.addEventListener("change", loadEvents);
+
+        loadEvents();
+    </script>
+
+</body>
+</html>
