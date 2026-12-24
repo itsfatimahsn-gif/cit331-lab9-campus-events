@@ -53,5 +53,16 @@
         "email": "society@example.edu",
         "description": "Present your best project to a panel and get live feedback.",
         "poster": null
+    },
+    {
+        "id": 7,
+        "title": "Poster Upload Test",
+        "category": "Workshop",
+        "date": "2027-03-15",
+        "place": "main auditorium",
+        "seats": 50,
+        "email": "test@example.com",
+        "description": "Testing event poster upload.",
+        "poster": "3cfb89ee84e8fad1.webp"
     }
 ]

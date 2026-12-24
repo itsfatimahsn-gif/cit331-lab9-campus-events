@@ -53,3 +53,24 @@ To be completed.
 ## Security Testing
 
 To be completed.
+
+## Task 6: Poster Upload
+
+| Test | Result |
+|---|---|
+| Normal PNG | Passed - poster thumbnail displayed |
+| File over 1 MB | Not tested |
+| fake.jpg (really text) | Not tested |
+| shell.png (really PHP) | Not tested |
+
+1. Why is the real type checked with finfo and not with the file name or browser's type?
+   Because filenames and browser-provided types can be faked. finfo checks the actual file content.
+
+2. Why does the file get a random name?
+   To prevent filename conflicts, overwriting and unsafe filenames.
+
+3. What does .htaccess in uploads protect against?
+   It prevents PHP and other executable scripts from running in the uploads folder.
+
+4. Which PHP settings limit upload size?
+   upload_max_filesize and post_max_size in php.ini.
